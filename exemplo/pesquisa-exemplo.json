@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "id": "exemplo-rh-sp",
+    "title": "Exemplo · Gerente de RH em São Paulo",
+    "role": "Gerente de RH",
+    "location": "São Paulo, SP",
+    "sector": "varejo",
+    "gender": "",
+    "pages": 3,
+    "summary": "Pesquisa inventada para conhecer o app: 3 páginas e 24 perfis fictícios; 7 passam no filtro (5 aderentes e 2 quase aderentes)."
+  },
+  "fit": [
+    { "u": "https://www.linkedin.com/in/exemplo-ficticio-01", "tier": "ok", "star": true, "why": "Gerente de RH em rede de supermercados: cargo, cidade e setor batem direto." },
+    { "u": "https://www.linkedin.com/in/exemplo-ficticio-03", "tier": "ok", "star": true, "why": "Lidera pessoas numa rede de lojas de moda, com experiência longa no varejo." },
+    { "u": "https://www.linkedin.com/in/exemplo-ficticio-05", "tier": "ok", "why": "Gestão de pessoas numa rede de farmácias, que é varejo." },
+    { "u": "https://www.linkedin.com/in/exemplo-ficticio-09", "tier": "ok", "why": "RH e departamento pessoal de uma rede de supermercados." },
+    { "u": "https://www.linkedin.com/in/exemplo-ficticio-14", "tier": "ok", "why": "Gerente de RH de um atacado com lojas na cidade." },
+    { "u": "https://www.linkedin.com/in/exemplo-ficticio-07", "tier": "near", "why": "Fábrica de calçados com lojas próprias: confirme se o RH cuida das lojas." },
+    { "u": "https://www.linkedin.com/in/exemplo-ficticio-11", "tier": "near", "why": "Consultora autônoma que atende o varejo, sem empresa atual." }
+  ],
+  "all": [
+    { "n": "Ana Paula Ribeiro", "h": "Gerente de Recursos Humanos | Varejo alimentar", "c": "Mercados Bom Preço", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-01", "pg": 1 },
+    { "n": "Bruno Tavares", "h": "Gerente de RH na Construtora Horizonte", "c": "Construtora Horizonte", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-02", "pg": 1 },
+    { "n": "Camila Ferraz", "h": "Head de Pessoas | Moda e Varejo", "c": "Lojas Aurora", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-03", "pg": 1 },
+    { "n": "Daniel Moreira", "h": "HR Manager", "c": "Nuvem Sistemas", "l": "Campinas, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-04", "pg": 1 },
+    { "n": "Eduarda Lima", "h": "Gerente de Gente e Gestão", "c": "Farmácias Vida Leve", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-05", "pg": 1 },
+    { "n": "Felipe Andrade", "h": "Gerente de RH | Logística", "c": "TransLog Cargas", "l": "Guarulhos, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-06", "pg": 1 },
+    { "n": "Gabriela Nunes", "h": "Gerente de Recursos Humanos", "c": "Calçados Passo Firme", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-07", "pg": 1 },
+    { "n": "Henrique Costa", "h": "Business Partner de RH", "c": "Banco Atlântico", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-08", "pg": 1 },
+    { "n": "Isabela Rocha", "h": "Gerente de RH e DP", "c": "Supermercados Família", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-09", "pg": 2 },
+    { "n": "João Pedro Alves", "h": "Gerente de RH", "c": "Hospital Santa Luz", "l": "Rio de Janeiro, RJ", "u": "https://www.linkedin.com/in/exemplo-ficticio-10", "pg": 2 },
+    { "n": "Karina Souza", "h": "Consultora de RH para o varejo", "c": "", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-11", "pg": 2 },
+    { "n": "Lucas Martins", "h": "Gerente de Pessoas", "c": "Escola Saber Mais", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-12", "pg": 2 },
+    { "n": "Mariana Teixeira", "h": "Gerente de Recursos Humanos", "c": "Papelaria Traço", "l": "Santo André, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-13", "pg": 2 },
+    { "n": "Nathalia Duarte", "h": "Gerente de RH | Atacado", "c": "Atacado Bom Negócio", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-14", "pg": 2 },
+    { "n": "Otávio Ramos", "h": "Diretor de RH", "c": "Metal Forte Indústria", "l": "São Bernardo do Campo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-15", "pg": 2 },
+    { "n": "Patrícia Gomes", "h": "Gerente de RH", "c": "Pixel Criativo", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-16", "pg": 2 },
+    { "n": "Rafael Pinto", "h": "Gerente de Recursos Humanos", "c": "Restaurantes Sabor da Casa", "l": "Belo Horizonte, MG", "u": "https://www.linkedin.com/in/exemplo-ficticio-17", "pg": 3 },
+    { "n": "Sabrina Melo", "h": "Coordenadora de RH", "c": "Lojas Aurora", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-18", "pg": 3 },
+    { "n": "Thiago Barros", "h": "Gerente de RH", "c": "Clínica Bem Estar", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-19", "pg": 3 },
+    { "n": "Vanessa Cardoso", "h": "HR Manager LATAM", "c": "Global Soft", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-20", "pg": 3 },
+    { "n": "William Santos", "h": "Gerente de RH", "c": "Postos Caminho Certo", "l": "Osasco, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-21", "pg": 3 },
+    { "n": "Yasmin Freitas", "h": "Analista de RH Sênior", "c": "Mercados Bom Preço", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-22", "pg": 3 },
+    { "n": "Renato Queiroz", "h": "Gerente de Gente", "c": "Padaria Pão Dourado", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-23", "pg": 3 },
+    { "n": "Larissa Campos", "h": "Gerente de RH", "c": "Óticas Visão Clara", "l": "São Paulo, SP", "u": "https://www.linkedin.com/in/exemplo-ficticio-24", "pg": 3 }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  // App Prospect no Cloudflare: o Worker entrega o app (dist/, de "npm run build:cloud") e responde /api/* com o banco D1.
+  // Cada pessoa usa a própria conta. Para "npm run deploy", troque database_id e as duas vars do Access pelos seus
+  // (../references/cloudflare.md mostra onde achar). Vazias, a API responde 403 a todos: nada fica aberto por engano.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prospect",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-19",
+  "workers_dev": true,
+  // Sem endereço de pré-visualização: seria mais um link para proteger.
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "prospect",
+      // Id do seu banco: "npx wrangler d1 create prospect" mostra. Para "npm run dev:cloud" (banco local) pode ficar assim.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Cloudflare Access: endereço do seu time (https://<time>.cloudflareaccess.com) e a AUD do app de acesso.
+  "vars": {
+    "ACCESS_TEAM": "",
+    "ACCESS_AUD": ""
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="Página de triagem de perfis profissionais do LinkedIn: cards selecionáveis com tag de destaque, link de cada perfil e uma lista recolhida com todos os perfis mapeados para triagem manual. Também chamada de shortlist ou lista de prospecção.">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a65;--line:#e4e2dc;--acc:#0a66c2}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header,main{max-width:900px;margin:auto;padding:0 20px}header{padding-top:28px;padding-bottom:12px}main{padding-bottom:90px}
+h1{margin:0 0 4px;font-size:22px}.sub{color:var(--mute);font-size:13px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:26px 0 10px}
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer}
+.card:hover{border-color:#bbb}.card.sel{border-color:var(--acc);background:#f2f8fe}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:#e6e1d6;display:grid;place-items:center;font-weight:600}
+.body{flex:1;min-width:0}.name{font-weight:600;font-size:16px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.t-star{background:#fef3c7;color:#b45309}.t-ok{background:#dcfce7;color:#166534}.t-near{background:#eee;color:var(--mute)}
+.line{color:var(--mute);font-size:13.5px}.why{font-size:13.5px;margin-top:6px}
+.go{margin-top:8px;display:inline-block;color:var(--acc);font-size:13.5px;text-decoration:none}.go:hover{text-decoration:underline}
+.chk{flex:none;width:22px;height:22px;accent-color:var(--acc);margin-top:2px}
+details{margin-top:14px}summary{cursor:pointer;color:var(--mute);font-size:13.5px}
+#q{width:100%;padding:8px 10px;margin:10px 0;border:1px solid var(--line);border-radius:8px;font:inherit}
+.row{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.row.sel{background:#f2f8fe}.row .t{flex:1;min-width:0}.row a{color:var(--acc);text-decoration:none;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:center}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+</style></head><body>
+<header><h1>__TITLE__</h1><div class="sub">__SUMMARY__</div></header>
+<main id="m"></main>
+<div class="bar"><span id="n">0 selecionados</span><button id="cp" disabled>Copiar shortlist</button></div>
+<script>
+const D=__DATA__;
+// Seleção por link do perfil (único), assim vale tanto para os cards quanto para a lista oculta.
+let S=new Set();try{S=new Set(JSON.parse(localStorage.getItem('sel_'+document.title)||'[]'))}catch(e){}
+const byU=new Map();D.fit.concat(D.all).forEach(p=>{if(!byU.has(p.u))byU.set(p.u,p)});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function tag(txt,cls){return el('span','tag '+cls,txt)}
+function fitCard(p){
+  const c=el('div','card'+(S.has(p.u)?' sel':''));c.dataset.u=p.u;
+  c.append(el('div','av',p.n.split(' ').map(x=>x[0]).slice(0,2).join('')));
+  const b=el('div','body'),top=el('div');top.append(el('span','name',p.n));
+  if(p.star)top.append(tag('★ Especial','t-star'));
+  top.append(p.tier==='ok'?tag('Aderente','t-ok'):tag('Checar','t-near'));
+  b.append(top,el('div','line',p.h||''),el('div','line',(p.c||'')+(p.pg?' · página '+p.pg:'')),el('div','why',p.why||''));
+  const a=el('a','go','Abrir perfil no LinkedIn ↗');a.href=p.u;a.target='_blank';a.rel='noopener';a.onclick=e=>e.stopPropagation();b.append(a);
+  const k=el('input','chk');k.type='checkbox';k.checked=S.has(p.u);k.tabIndex=-1;c.append(b,k);return c}
+function allRow(p){
+  const r=el('div','row'+(S.has(p.u)?' sel':''));r.dataset.u=p.u;
+  const k=el('input');k.type='checkbox';k.checked=S.has(p.u);k.tabIndex=-1;
+  const t=el('div','t');t.append(el('b',null,p.n),el('span',null,' · '+(p.c||p.h||'')+' · '+(p.l||'')));
+  const a=el('a',null,'perfil ↗');a.href=p.u;a.target='_blank';a.rel='noopener';a.onclick=e=>e.stopPropagation();
+  r.append(k,t,a);return r}
+const m=document.getElementById('m');
+function sec(title,list){const s=document.createDocumentFragment();s.append(el('h2',null,title));list.forEach(p=>s.append(fitCard(p)));return s}
+const ok=D.fit.filter(p=>p.tier==='ok'),near=D.fit.filter(p=>p.tier!=='ok');
+const open={a:false,b:false};
+function draw(){
+  m.replaceChildren();
+  m.append(sec('Aderentes ('+ok.length+')',ok));
+  if(near.length){const d=el('details');d.dataset.k='a';d.open=open.a;d.append(el('summary',null,'Mostrar '+near.length+' quase aderentes (setor ou critério não confirmado)'));near.forEach(p=>d.append(fitCard(p)));m.append(d)}
+  const d2=el('details');d2.dataset.k='b';d2.open=open.b;
+  d2.append(el('summary',null,'Todos os perfis mapeados ('+D.all.length+') — triagem manual'));
+  const q=el('input');q.id='q';q.placeholder='Filtrar por nome, empresa, cargo ou cidade';
+  const box=el('div');const paint=()=>{const v=q.value.toLowerCase();box.replaceChildren();D.all.filter(p=>!v||[p.n,p.h,p.c,p.l].join(' ').toLowerCase().includes(v)).forEach(p=>box.append(allRow(p)))};
+  q.oninput=paint;paint();d2.append(q,box);m.append(d2);
+  document.getElementById('n').textContent=S.size+' selecionado'+(S.size==1?'':'s');document.getElementById('cp').disabled=!S.size}
+m.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.k)open[e.target.dataset.k]=e.target.open},true);
+m.addEventListener('click',e=>{const c=e.target.closest('[data-u]');if(!c)return;const u=c.dataset.u;S.has(u)?S.delete(u):S.add(u);
+  try{localStorage.setItem('sel_'+document.title,JSON.stringify([...S]))}catch(x){}
+  const qv=document.getElementById('q')&&document.getElementById('q').value;draw();const q=document.getElementById('q');if(q&&qv){q.value=qv;q.dispatchEvent(new Event('input'))}});
+document.getElementById('cp').onclick=async()=>{const t=[...S].map(u=>{const p=byU.get(u);return p.n+' - '+(p.c||'')+' - '+u}).join('\n');
+  try{await navigator.clipboard.writeText(t);const b=document.getElementById('cp');b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar shortlist',1500)}catch(e){}};
+draw();
+</script></body></html>

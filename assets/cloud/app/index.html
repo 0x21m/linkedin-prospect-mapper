@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Prospect · Projetos de prospecção</title>
+    <meta name="claude:search" content="Ferramenta de triagem de perfis profissionais organizada em projetos: lista de perfis com filtros por aderência e etapa, detalhe com análise, anotações e histórico, lixeira com restaurar e desfazer em cada ação. Funciona no celular e no computador, com atalhos de teclado e paleta de comandos. Parecida com uma caixa de e-mail ou um CRM leve de prospecção e recrutamento." />
+    <script>
+      // Se o app não chegar a desenhar, a tela diz o motivo em vez de ficar vazia (o React troca este texto ao abrir).
+      ;(function () {
+        var seen = []
+        var say = function (m) {
+          var b = document.getElementById("boot")
+          if (!b) return
+          seen.push(m)
+          b.textContent = "O app não abriu: " + seen.join(" · ") + ". Mande um print desta tela."
+        }
+        addEventListener("error", function (e) {
+          say(e.message || "não carregou " + ((e.target && (e.target.src || e.target.href)) || "um arquivo"))
+        }, true)
+        addEventListener("unhandledrejection", function (e) {
+          say((e.reason && e.reason.message) || String(e.reason))
+        })
+        setTimeout(function () { say("demorou demais para carregar") }, 20000)
+      })()
+    </script>
+    <script type="module" src="./assets/index-BnKKHzz5.js"></script>
+    <link rel="stylesheet" href="./assets/index-rY6jzeV_.css">
+  </head>
+  <body>
+    <div id="root"><p id="boot" style="font: 15px/1.5 system-ui, sans-serif; padding: 24px; opacity: 0.7">Abrindo o Prospect…</p></div>
+  </body>
+</html>

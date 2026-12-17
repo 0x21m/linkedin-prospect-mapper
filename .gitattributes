@@ -1,0 +1,5 @@
+# App pronto: sai do repositório (e do .skill) byte a byte igual ao build, sem troca de fim de linha.
+assets/** -text
+docs/** -text
+# Imagens do guia só servem no GitHub: ficam fora do .skill.
+docs/** export-ignore
