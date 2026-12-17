@@ -15,7 +15,7 @@ Pergunte, de forma curta, só o que faltar:
 - **Localização** (cidade/estado).
 - **Especificidade**: setor ou segmento (ex. alimentício), porte, tipo de empresa.
 - **Gênero**, se o usuário quiser filtrar. Avise que o LinkedIn não informa gênero: você deduz pelo nome, pode errar, e ele deve conferir.
-- **Profundidade**: quantas páginas varrer (comece com 10; ofereça mais depois).
+- **Profundidade**: quantas páginas varrer (comece com 10; ofereça mais depois). O teto é 50 páginas por dia, contando os perfis abertos para conferir (etapa 3). Projeto maior se divide em dias.
 - Se bebidas, consultorias, autônomos etc. contam como "setor". Decida isso com o usuário e registre; casos de borda vão para "quase aderentes".
 
 Confirme o alvo em uma linha antes de começar.
@@ -28,20 +28,40 @@ Abra `https://www.linkedin.com/login` no navegador do app (`mcp__Claude_Browser_
 
 URL da busca: `https://www.linkedin.com/search/results/people/?keywords=<cargo codificado>&page=<N>`. Não é preciso usar os filtros do LinkedIn; a busca por palavra-chave já devolve resultados e o filtro de local é aplicado depois, nos dados.
 
-Para cada página: navegue e rode `scripts/extract_page.js` com `javascript_tool` (ele lê `page` da URL, extrai os cards e acumula tudo em `localStorage.__all`, que persiste entre páginas do mesmo domínio). Use `browser_batch` com várias páginas por chamada (5 por vez funciona bem). Por que JS e não texto da página: devolve link do perfil, local e empresa já separados, e evita transcrever resultado na conversa. O usuário já pediu para não reescrever o que você vê na tela, então não resuma página por página.
+**Limite de 50 páginas por dia.** Cada página aberta no LinkedIn conta uma, seja de busca ou de perfil. O motivo: o LinkedIn bloqueia contas que leem muitas páginas em pouco tempo. Uma varredura de 205 páginas em 36 minutos caiu em verificação de segurança e perdeu tudo o que tinha lido.
+- A trava está no próprio `scripts/extract_page.js`. Ela vale para todo mundo: nunca aumente o `LIMITE`, nunca zere o contador e nunca leia uma página sem o script.
+- Antes de começar, combine o plano com o usuário dentro do limite. Exemplo: 3 buscas de 10 páginas e até 20 perfis abertos para conferir.
+- Quando o limite chegar, grave o que tem, entregue o parcial e combine a continuação para o dia seguinte.
+- No começo de um projeto novo, rode `localStorage.removeItem('__prospect')`, para não misturar pessoas de outro projeto. Nunca apague o `__prospect_dia`, que é o contador do limite.
 
-Ritmo humano: o próprio `extract_page.js` espera antes de ler, em média 5 s com desvio padrão de 0,75 s (limitado a 2,5–7,5 s) e, em cerca de 1 a cada 8 páginas, uma pausa extra de 6–12,5 s. Isso é aproximadamente o dobro do ritmo original, com variação aleatória para não parecer cadência de máquina. Ao abrir perfis individuais para verificar casos incertos, faça o mesmo: antes de ler cada perfil, rode `await new Promise(r=>setTimeout(r, 5000 + 750*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())))` (limite 2,5–7,5 s na prática) e não abra perfis em sequência sem essa pausa. Não encurte as pausas para ganhar tempo.
+Para cada página, navegue e rode `scripts/extract_page.js` com `javascript_tool`. Use `browser_batch` com até 5 páginas por chamada. Por que JS e não o texto da página: o script devolve link, local e empresa já separados, e evita transcrever resultados na conversa. O usuário pediu para você não reescrever o que vê na tela, então não resuma página por página.
+
+O script responde de três jeitos:
+- **Busca:** `{lidos, novos, total, hoje, restam}`. Ele guarda cada pessoa uma vez, pelo link, em `localStorage.__prospect`, já no formato `all` da etapa 5. O campo `q` diz em qual busca a pessoa apareceu primeiro.
+- **Perfil:** `{texto, hoje, restam}`, com o começo do perfil (etapa 4).
+- **`{parar}`:** o LinkedIn pediu verificação ou login, avisou de limite de uso, ou o limite do dia chegou.
+
+**Recebeu `parar`? Pare na hora.** Não abra mais nenhuma página. Grave em disco o que tem (veja abaixo) e diga ao usuário o motivo. Se for verificação, avise que é ele quem resolve, no navegador. Depois de uma verificação, a varredura termina naquele dia, mesmo que ainda restem páginas.
+
+Uma página com `lidos: 0` quer dizer que a busca acabou: siga para a próxima. Se isso acontecer na página 1, pare e avise.
+
+**Grave em disco ao fim de cada busca.** Ao pedir verificação, o LinkedIn pode limpar o armazenamento do navegador, e com ele tudo o que foi lido.
+1. Ao terminar cada busca, e a cada 10 páginas numa busca longa, rode `JSON.stringify(Object.values(JSON.parse(localStorage.__prospect||'{}')).filter(p=>p.q==='<texto da busca>'))`.
+2. Grave o resultado em `<pasta de trabalho>/busca-<N>.json`.
+3. No fim, `node scripts/juntar.mjs <pasta de trabalho>` junta tudo em `todos.json`, sem repetir perfil.
+
+Ritmo humano: o próprio `extract_page.js` espera antes de ler, em média 5 s com desvio padrão de 0,75 s (limitado a 2,5–7,5 s) e, em cerca de 1 a cada 8 páginas, uma pausa extra de 6–12,5 s. A variação aleatória evita cadência de máquina, e a mesma pausa vale para os perfis. Não encurte as pausas para ganhar tempo.
 
 Cuidados com o extrator:
 - Os cards são `div[role=listitem]`, não `li`.
-- O campo `loc` é a linha de localização; não filtre cidade pelo `head`, que às vezes cita cidade sem a pessoa morar lá.
-- Algumas páginas têm 9 cards ou menos; isso é normal.
+- O campo `l` é a linha de localização. Não filtre cidade pelo `h` (headline), que às vezes cita uma cidade onde a pessoa não mora.
+- Algumas páginas têm 9 cards ou menos, e isso é normal.
 
 ## 4. Filtrar e verificar
 
-1. Filtre por cidade usando `loc`.
-2. Por setor, olhe `cur` (empresa atual) e `head`. Aplique gênero pelo primeiro nome, se pedido.
-3. **Verifique os incertos** abrindo o perfil e lendo com `get_page_text` (limite ~1800 caracteres): empresa sem setor óbvio, `cur` vazio, consultores. Confirme o setor pelo que a empresa vende (posts, "Sobre").
+1. Filtre por cidade usando `l`.
+2. Por setor, olhe `c` (empresa atual) e `h`. Aplique gênero pelo primeiro nome, se pedido.
+3. **Verifique os incertos:** empresa sem setor óbvio, `c` vazio, consultores. Abra o perfil e rode `scripts/extract_page.js`, que devolve o começo do perfil em `texto`. Cada perfil aberto conta no limite do dia. Confirme o setor pelo que a empresa vende (posts, "Sobre").
 4. Classifique:
    - **Aderente**: cargo, local, setor e gênero confirmados. Marque **Especial** (★) quem merece foco: setor e cargo batem direto, experiência forte no segmento, empresa-alvo.
    - **Quase aderente**: cumpre local e gênero mas o setor não se confirma (ou é borda combinada com o usuário). Diga o porquê em uma frase.
@@ -68,10 +88,10 @@ Formato dos dados:
 ```
 
 - `tier` é `"ok"` (aderente) ou `"near"` (quase). `star` só em quem merece atenção especial.
-- `all` leva **todos** os perfis varridos (não só os de Curitiba, etc.), em ordem de página: é o ambiente de triagem manual, recolhido por padrão e com busca por texto. Gere-o a partir de `localStorage.__all` (veja abaixo).
+- `all` leva **todos** os perfis varridos (não só os de Curitiba, etc.), em ordem de página: é o ambiente de triagem manual, recolhido por padrão e com busca por texto. Use o `todos.json` do `scripts/juntar.mjs` (etapa 3), que já está nesse formato; o campo `q` a mais é ignorado.
 - O resumo (`__SUMMARY__`) diz quantas páginas e perfis foram varridos e quantos passam em cada filtro.
 
-Para tirar os dados do navegador, rode no `javascript_tool`: `JSON.stringify(Object.entries(JSON.parse(localStorage.__all)).flatMap(([p,v])=>v.map(x=>({n:x.name,h:x.head,c:x.cur,l:x.loc,u:x.h,pg:+p}))))`. Se o retorno for grande, grave em arquivo e monte o HTML com um script em vez de colar tudo na chamada de publicação.
+Monte o HTML com um script que lê os arquivos, em vez de colar os dados na chamada de publicação.
 
 Armadilhas do template (já resolvidas nele, mantenha ao editar): fotos remotas do LinkedIn não carregam no artefato, por isso os cards usam iniciais; não aninhe `${}` dentro de strings entre aspas simples, pois quebra o script e deixa a página em branco. Depois de publicar, sempre abra o link no navegador do app e confirme que os cards aparecem antes de dizer que está pronto.
 

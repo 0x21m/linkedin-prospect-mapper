@@ -25,7 +25,8 @@ export default defineConfig({
     },
     {
       name: "computador",
-      testMatch: /(fluxos|computador)\.spec\.ts/,
+      // extract-page: o script de leitura da skill, que não depende da tela; roda só aqui.
+      testMatch: /(fluxos|computador|extract-page)\.spec\.ts/,
       use: { viewport: { width: 1280, height: 800 } },
     },
   ],
