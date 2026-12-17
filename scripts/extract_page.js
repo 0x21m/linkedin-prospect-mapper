@@ -1,8 +1,8 @@
 // Rode via javascript_tool em TODA página do LinkedIn que a varredura abrir (resultado de busca de pessoas ou perfil),
 // depois que ela carregar. Devolve { lidos, novos, total, hoje, restam } numa busca, { texto, hoje, restam } num perfil,
 // ou { parar } quando não pode seguir.
-// - Trava: no máximo 50 páginas por dia neste navegador; cada abertura de busca ou de perfil conta uma.
-//   Passou do limite, o script não lê nada (contador em localStorage.__prospect_dia).
+// - Segunda trava (a primeira é o scripts/limite.mjs, no disco): no máximo 50 páginas por dia neste navegador;
+//   cada abertura de busca ou de perfil conta uma. Passou do limite, o script não lê nada (localStorage.__prospect_dia).
 // - Para na hora se o LinkedIn pedir verificação ou login, ou avisar de limite de uso.
 // - Busca: guarda cada pessoa uma vez, pelo link, em localStorage.__prospect = { "<link>": {n,h,c,l,u,pg,q} },
 //   já no formato "all" do JSON da skill (q = a busca em que a pessoa apareceu primeiro).

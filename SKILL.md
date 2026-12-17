@@ -15,7 +15,7 @@ Pergunte, de forma curta, só o que faltar:
 - **Localização** (cidade/estado).
 - **Especificidade**: setor ou segmento (ex. alimentício), porte, tipo de empresa.
 - **Gênero**, se o usuário quiser filtrar. Avise que o LinkedIn não informa gênero: você deduz pelo nome, pode errar, e ele deve conferir.
-- **Profundidade**: quantas páginas varrer (comece com 10; ofereça mais depois). O teto é 50 páginas por dia, contando os perfis abertos para conferir (etapa 3). Projeto maior se divide em dias.
+- **Profundidade**: quantas páginas varrer (comece com 10; ofereça mais depois). O teto é 50 páginas por dia e 200 por mês, contando os perfis abertos para conferir (etapa 3). Projeto maior se divide em dias.
 - Se bebidas, consultorias, autônomos etc. contam como "setor". Decida isso com o usuário e registre; casos de borda vão para "quase aderentes".
 
 Confirme o alvo em uma linha antes de começar.
@@ -28,20 +28,33 @@ Abra `https://www.linkedin.com/login` no navegador do app (`mcp__Claude_Browser_
 
 URL da busca: `https://www.linkedin.com/search/results/people/?keywords=<cargo codificado>&page=<N>`. Não é preciso usar os filtros do LinkedIn; a busca por palavra-chave já devolve resultados e o filtro de local é aplicado depois, nos dados.
 
-**Limite de 50 páginas por dia.** Cada página aberta no LinkedIn conta uma, seja de busca ou de perfil. O motivo: o LinkedIn bloqueia contas que leem muitas páginas em pouco tempo. Uma varredura de 205 páginas em 36 minutos caiu em verificação de segurança e perdeu tudo o que tinha lido.
-- A trava está no próprio `scripts/extract_page.js`. Ela vale para todo mundo: nunca aumente o `LIMITE`, nunca zere o contador e nunca leia uma página sem o script.
-- Antes de começar, combine o plano com o usuário dentro do limite. Exemplo: 3 buscas de 10 páginas e até 20 perfis abertos para conferir.
-- Quando o limite chegar, grave o que tem, entregue o parcial e combine a continuação para o dia seguinte.
-- No começo de um projeto novo, rode `localStorage.removeItem('__prospect')`, para não misturar pessoas de outro projeto. Nunca apague o `__prospect_dia`, que é o contador do limite.
+**Limites e ritmo: 50 páginas por dia, 200 por mês, espalhadas no tempo.** Cada página aberta no LinkedIn conta uma, seja de busca ou de perfil. O motivo: o LinkedIn bloqueia contas que leem muitas páginas em pouco tempo, e a conta gratuita tem uma cota mensal de buscas. Uma varredura de 205 páginas em 36 minutos caiu em verificação de segurança e perdeu tudo o que tinha lido.
+- **Antes de abrir cada página**, rode `node scripts/limite.mjs abrir`, com tempo limite de 10 minutos (600000 ms) na ferramenta de terminal. O script:
+  - espera a vez: de 1 a 2,5 min entre páginas e, a cada 5 a 8 páginas, uma pausa de 5 a 9 min;
+  - conta a página no disco;
+  - responde `ok`. Só então navegue.
 
-Para cada página, navegue e rode `scripts/extract_page.js` com `javascript_tool`. Use `browser_batch` com até 5 páginas por chamada. Por que JS e não o texto da página: o script devolve link, local e empresa já separados, e evita transcrever resultados na conversa. O usuário pediu para você não reescrever o que vê na tela, então não resuma página por página.
+  Se ele responder `PARAR`, não abra a página: grave o que tem e diga o motivo ao usuário.
+- 50 páginas levam umas 2 horas. Avise o usuário antes e peça para ele não usar o navegador do app nesse tempo.
+- O contador fica no disco (`~/.linkedin-prospect-mapper/uso.json`) e sobrevive quando o LinkedIn derruba a sessão e limpa o navegador. A trava vale para todo mundo: nunca edite, apague nem contorne esse arquivo, nunca mude os limites dos scripts e nunca abra uma página sem o `limite.mjs`. Só o próprio usuário decide mexer nisso.
+- Antes de começar, rode `node scripts/limite.mjs` para ver o uso de hoje e do mês, e combine o plano com o usuário dentro do que resta. Exemplo: 3 buscas de 10 páginas e até 20 perfis abertos para conferir.
+- Quando um limite chegar, entregue o parcial e combine a continuação: no dia seguinte, ou no dia 1º se for o limite do mês.
+- No começo de um projeto novo, rode `localStorage.removeItem('__prospect')`, para não misturar pessoas de outro projeto. O `__prospect_dia` é uma segunda trava, dentro do navegador: não mexa nele.
+
+Para cada página, uma de cada vez: rode `limite.mjs abrir`, navegue e rode `scripts/extract_page.js` com `javascript_tool`. Por que JS e não o texto da página: o script devolve link, local e empresa já separados, e evita transcrever resultados na conversa. O usuário pediu para você não reescrever o que vê na tela, então não resuma página por página.
 
 O script responde de três jeitos:
 - **Busca:** `{lidos, novos, total, hoje, restam}`. Ele guarda cada pessoa uma vez, pelo link, em `localStorage.__prospect`, já no formato `all` da etapa 5. O campo `q` diz em qual busca a pessoa apareceu primeiro.
 - **Perfil:** `{texto, hoje, restam}`, com o começo do perfil (etapa 4).
 - **`{parar}`:** o LinkedIn pediu verificação ou login, avisou de limite de uso, ou o limite do dia chegou.
 
-**Recebeu `parar`? Pare na hora.** Não abra mais nenhuma página. Grave em disco o que tem (veja abaixo) e diga ao usuário o motivo. Se for verificação, avise que é ele quem resolve, no navegador. Depois de uma verificação, a varredura termina naquele dia, mesmo que ainda restem páginas.
+**Recebeu `parar`? Pare na hora.**
+1. Não abra mais nenhuma página.
+2. Rode `node scripts/limite.mjs parar "<motivo>"`. Ele encerra o dia no disco, para a trava valer mesmo depois de um novo login.
+3. Grave em disco o que tem (veja abaixo).
+4. Diga ao usuário o motivo. Se for verificação, avise que é ele quem resolve, no navegador.
+
+A varredura só volta no dia seguinte.
 
 Uma página com `lidos: 0` quer dizer que a busca acabou: siga para a próxima. Se isso acontecer na página 1, pare e avise.
 
@@ -50,7 +63,7 @@ Uma página com `lidos: 0` quer dizer que a busca acabou: siga para a próxima. 
 2. Grave o resultado em `<pasta de trabalho>/busca-<N>.json`.
 3. No fim, `node scripts/juntar.mjs <pasta de trabalho>` junta tudo em `todos.json`, sem repetir perfil.
 
-Ritmo humano: o próprio `extract_page.js` espera antes de ler, em média 5 s com desvio padrão de 0,75 s (limitado a 2,5–7,5 s) e, em cerca de 1 a cada 8 páginas, uma pausa extra de 6–12,5 s. A variação aleatória evita cadência de máquina, e a mesma pausa vale para os perfis. Não encurte as pausas para ganhar tempo.
+Ritmo humano: além do intervalo do `limite.mjs`, o próprio `extract_page.js` espera antes de ler, em média 5 s com desvio padrão de 0,75 s (limitado a 2,5–7,5 s) e, em cerca de 1 a cada 8 páginas, uma pausa extra de 6–12,5 s. A variação aleatória evita cadência de máquina, e as mesmas pausas valem para os perfis. Não encurte nenhuma pausa para ganhar tempo.
 
 Cuidados com o extrator:
 - Os cards são `div[role=listitem]`, não `li`.

@@ -135,9 +135,9 @@ O plano gratuito do Cloudflare sobra para este uso: 100 mil acessos por dia, 5 G
 
    Ele confirma o alvo numa frase antes de começar.
 
-   **Limite de 50 páginas por dia.** Cada página aberta no LinkedIn conta uma, seja de busca ou de perfil, e a skill tem uma trava que não passa disso. Um projeto maior é dividido em dias. O limite existe porque o LinkedIn bloqueia contas que leem muitas páginas em pouco tempo.
+   **Limites: 50 páginas por dia e 200 por mês.** Cada página aberta no LinkedIn conta uma, seja de busca ou de perfil, e a skill tem uma trava que não passa disso. Um projeto maior é dividido em dias. Os limites existem porque o LinkedIn bloqueia contas que leem muitas páginas em pouco tempo, e a conta gratuita tem uma cota mensal de buscas. A contagem fica guardada no seu computador e não se perde se o LinkedIn derrubar a sessão. Para ver quanto já usou, pergunte ao Claude: *"Quanto do limite do LinkedIn eu já usei?"*
 3. **Entre no LinkedIn.** O Claude abre a página de login no navegador do app, e você entra na sua conta. Se aparecer verificação ou captcha, quem resolve é você.
-4. **Espere a varredura.** O Claude percorre as páginas com pausas de alguns segundos, como uma pessoa faria. Não use esse navegador enquanto isso. Dez páginas levam alguns minutos. Ao fim de cada busca, ele grava no seu computador o que leu, para nada se perder se o LinkedIn interromper.
+4. **Espere a varredura.** O Claude abre uma página a cada 1 a 2,5 minutos e faz uma pausa maior a cada 5 a 8 páginas, como uma pessoa lendo com calma. Dez páginas levam uns 25 minutos, e as 50 do dia, umas 2 horas. Não use esse navegador enquanto isso. Ao fim de cada busca, ele grava no seu computador o que leu, para nada se perder se o LinkedIn interromper.
 5. **Verificação.** Nos perfis com dúvida, como empresa sem setor claro ou consultores, ele abre o perfil e confere o que a empresa faz.
 6. **Resultado.** Você recebe:
    - os **aderentes**, que passam em todos os critérios;
@@ -202,7 +202,7 @@ O backup tem dados pessoais das pessoas pesquisadas. Guarde-o como guardaria uma
   - só lê as páginas;
   - nunca envia convite nem mensagem.
 
-  Ela também tem uma trava de 50 páginas por dia e para sozinha se o LinkedIn pedir verificação. Ainda assim, o uso é por sua conta e risco: ir devagar reduz o risco, mas não deixa o uso permitido pelo LinkedIn, e contas podem ser limitadas. Para volume grande, o caminho oficial são os planos de recrutamento do próprio LinkedIn, como o Recruiter Lite.
+  Ela também tem uma trava de 50 páginas por dia e 200 por mês, espaça as páginas ao longo do tempo e para sozinha se o LinkedIn pedir verificação. Ainda assim, o uso é por sua conta e risco: ir devagar reduz o risco, mas não deixa o uso permitido pelo LinkedIn, e contas podem ser limitadas. Para volume grande, o caminho oficial são os planos de recrutamento do próprio LinkedIn, como o Recruiter Lite.
 - **LGPD.** Perfis do LinkedIn são dados pessoais, mesmo quando públicos:
   - use-os só para a finalidade de recrutamento;
   - não compartilhe listas nem backups;
@@ -214,8 +214,8 @@ O backup tem dados pessoais das pessoas pesquisadas. Guarde-o como guardaria uma
 
 - **O artefato não abre ou fica em branco.** Recarregue a página. Se aparecer *"O app não abriu"*, mande um print dessa tela ao Claude: ela diz o motivo.
 - **"Seu acesso venceu" (Cloudflare).** A sessão de 30 dias acabou. Recarregue a página e entre de novo com o código do e-mail.
-- **O LinkedIn pediu verificação no meio da varredura.** A varredura para na hora, e o que já foi lido fica gravado no seu computador. Resolva a verificação no navegador do app e continue só no dia seguinte, com calma.
-- **"Limite de 50 páginas por dia atingido."** A trava funcionou. O Claude entrega o que já leu, e você continua amanhã.
+- **O LinkedIn pediu verificação no meio da varredura.** A varredura para na hora, o que já foi lido fica gravado no seu computador, e o dia fica encerrado. Resolva a verificação no navegador do app e continue no dia seguinte.
+- **"Limite de 50 páginas por dia" ou "de 200 páginas no mês".** A trava funcionou. O Claude entrega o que já leu, e você continua amanhã, ou no dia 1º.
 - **No computador, `npx` não é reconhecido.** O Node.js não foi instalado, ou o terminal estava aberto antes da instalação. Feche o terminal e abra de novo.
 - **Os dados sumiram no computador.** O navegador foi limpo. Importe o seu último backup.
 
@@ -223,7 +223,7 @@ O backup tem dados pessoais das pessoas pesquisadas. Guarde-o como guardaria uma
 
 ```
 SKILL.md        instruções da skill (o que o Claude lê)
-scripts/        leitura das páginas com a trava diária (extract_page.js), junção das buscas (juntar.mjs),
+scripts/        trava e ritmo (limite.mjs), leitura das páginas (extract_page.js), junção das buscas (juntar.mjs),
                 gravação no app (app_ops.mjs), envio ao Cloudflare (cf_assets.mjs)
 references/     publicar no Cloudflare passo a passo
 assets/         modelo da shortlist e o app pronto: app/ (artefato e computador), cloud/ (Cloudflare)
